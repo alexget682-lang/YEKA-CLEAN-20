@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>የየካ ፅዳት - Green QR App</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root { --main-green: #27ae60; --light-green: #e8f8f5; --dark-bg: #0a1a0f; }
+        body { font-family: sans-serif; background: var(--dark-bg); color: white; text-align: center; margin: 0; }
+        .container { max-width: 400px; margin: auto; padding: 20px; }
+        .card { background: #142b1d; border-radius: 20px; padding: 25px; border: 2px solid var(--main-green); }
+        #reader { width: 100%; border-radius: 15px; background: #000; margin: 20px 0; }
+        .btn { background: var(--main-green); color: white; border: none; padding: 15px; border-radius: 50px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #main-app, #qr-view { display: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        td { padding: 12px; border-bottom: 1px solid #1e3d29; font-size: 13px; }
+        #qrcode-img { background: white; padding: 15px; display: inline-block; border-radius: 10px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="login-page">
+    <div class="card">
+        <h2 style="color: var(--main-green);">የየካ ፅዳት አስተዳደር</h2>
+        <p style="font-size: 13px;">ለመግባት የቢሮውን QR ኮድ ያሳዩ</p>
+        <div id="reader"></div>
+        <label class="btn" for="f-in">📂 ከጋለሪ ፎቶ ምረጥ</label>
+        <input type="file" id="f-in" accept="image/*" style="display:none">
+        <p onclick="showQRGen()" style="font-size: 11px; margin-top:20px; cursor:pointer; color: var(--main-green);">[ QR ኮዱን ለማውጣት እዚህ ይጫኑ ]</p>
+    </div>
+</div>
